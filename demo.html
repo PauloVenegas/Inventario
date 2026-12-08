@@ -5,24 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Demo Inventario</title>
 <style>
-  body { font-family: Arial, sans-serif; max-width: 800px; margin: 30px auto; padding: 0 15px; }
+  body { font-family: Arial, sans-serif; max-width: 900px; margin: 30px auto; padding: 0 15px; }
   h1 { margin-bottom: 4px; }
-  input, button { padding: 8px; font-size: 15px; }
-  table { border-collapse: collapse; width: 100%; margin-top: 15px; }
+  input { padding: 10px; font-size: 16px; width: 100%; box-sizing: border-box; }
+  #contador { margin: 10px 0; color: #555; }
+  table { border-collapse: collapse; width: 100%; }
   th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
   th { background: #f0f0f0; }
-  #detalle { margin-top: 15px; padding: 10px; background: #eef6ff; display: none; }
 </style>
 </head>
 <body>
   <h1>Refaccionaria Del Centro</h1>
-  <p>Demo de consulta de inventario (FastAPI en Render)</p>
+  <p>Escribe parte del nombre (ej. "bal", "filtro", "bujia") y aparecen los similares.</p>
 
-  <input id="clave" placeholder="Clave, ej. BAL-001">
-  <button onclick="buscar()">Buscar</button>
-  <button onclick="cargar()">Ver todos</button>
-
-  <div id="detalle"></div>
+  <input id="busqueda" placeholder="Buscar producto por nombre o marca..." autofocus>
+  <div id="contador"></div>
 
   <table>
     <thead>
@@ -32,27 +29,22 @@
   </table>
 
 <script>
-async function cargar() {
-  document.getElementById("detalle").style.display = "none";
-  const datos = await (await fetch("/productos")).json();
+const caja = document.getElementById("busqueda");
+let temporizador;
+
+async function buscar() {
+  const q = caja.value.trim();
+  const datos = await (await fetch("/productos?q=" + encodeURIComponent(q))).json();
+  document.getElementById("contador").textContent =
+    datos.length + " producto(s) encontrado(s)";
   document.getElementById("tabla").innerHTML = datos.map(p =>
     `<tr><td>${p.clave}</td><td>${p.nombre}</td><td>${p.marca}</td><td>$${p.precio}</td>
      <td>${p.matriz}</td><td>${p.sucursal_norte}</td><td>${p.sucursal_sur}</td></tr>`).join("");
 }
 
-async function buscar() {
-  const clave = document.getElementById("clave").value.trim().toUpperCase();
-  const caja = document.getElementById("detalle");
-  if (!clave) return cargar();
-  const r = await fetch("/productos/" + clave);
-  caja.style.display = "block";
-  if (!r.ok) { caja.textContent = "Producto no encontrado"; return; }
-  const p = await r.json();
-  caja.innerHTML = `<b>${p.nombre}</b> (${p.marca}) - $${p.precio}<br>
-    Matriz: ${p.matriz} | Norte: ${p.sucursal_norte} | Sur: ${p.sucursal_sur}`;
-}
-
-cargar();
+// busca mientras escribes (con una pequeña pausa)
+caja.addEventListener("input", () => { clearTimeout(temporizador); temporizador = setTimeout(buscar, 200); });
+buscar();
 </script>
 </body>
 </html>
