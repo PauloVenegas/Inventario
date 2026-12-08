@@ -1,5 +1,6 @@
 import json
 from fastapi import FastAPI, HTTPException
+from fastapi.responses import FileResponse
 
 app = FastAPI()
 
@@ -9,6 +10,12 @@ with open("catalogo.json", encoding="utf-8") as archivo:
 
 @app.get("/")
 def inicio():
+    # Página de demostración
+    return FileResponse("demo.html")
+
+
+@app.get("/api")
+def mensaje():
     return {"mensaje": "Consulta de inventario de Refaccionaria Del Centro"}
 
 
