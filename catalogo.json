@@ -1,0 +1,7 @@
+[
+  {"clave": "BAL-001", "nombre": "Balata delantera", "marca": "Fritec", "precio": 480, "matriz": 25, "sucursal_norte": 10, "sucursal_sur": 7},
+  {"clave": "FIL-014", "nombre": "Filtro de aceite", "marca": "Gonher", "precio": 95, "matriz": 80, "sucursal_norte": 40, "sucursal_sur": 35},
+  {"clave": "BUJ-203", "nombre": "Bujia de platino", "marca": "NGK", "precio": 160, "matriz": 60, "sucursal_norte": 22, "sucursal_sur": 18},
+  {"clave": "ACU-045", "nombre": "Acumulador 12V", "marca": "LTH", "precio": 1850, "matriz": 12, "sucursal_norte": 5, "sucursal_sur": 4},
+  {"clave": "AMO-310", "nombre": "Amortiguador trasero", "marca": "Monroe", "precio": 920, "matriz": 14, "sucursal_norte": 6, "sucursal_sur": 3}
+]
